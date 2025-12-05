@@ -22,6 +22,7 @@ import { DessertCardComponent } from './dessert-card/dessert-card.component';
     HttpClientModule,
     HttpClientInMemoryWebApiModule.forRoot(MemoryApiService, {
       delay: 200,
+      passThruUnknownUrl: true,
     }),
   ],
   providers: [],
