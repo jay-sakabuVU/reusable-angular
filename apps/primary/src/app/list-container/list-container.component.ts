@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Dessert } from '../models/dessert';
 import { Kitten } from '../models/kitten';
+import { BackendService } from '../services/backend.service';
 import { DessertsService } from '../services/desserts.service';
 import { KittensService } from '../services/kittens.service';
 
@@ -16,8 +17,16 @@ export class ListContainerComponent implements OnInit {
 
   constructor(
     private kittensService: KittensService,
-    private dessertsService: DessertsService
+    private dessertsService: DessertsService,
+    private backendService: BackendService
   ) {}
+
+  sendTextToBackend(): void {
+    this.backendService.sendText('Hello, testing from Angular!').subscribe({
+      next: () => console.log('Text received'),
+      error: (err) => console.error('Error sending text:', err),
+    });
+  }
 
   ngOnInit(): void {
     this.kitten$ = this.kittensService.randomOne();

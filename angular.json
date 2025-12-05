@@ -69,6 +69,9 @@
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "proxyConfig": "apps/primary/proxy.conf.json"
+          },
           "configurations": {
             "production": {
               "browserTarget": "primary:build:production"
